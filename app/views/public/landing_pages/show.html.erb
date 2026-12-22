@@ -152,6 +152,15 @@
         animation: pulse-alert 2s infinite;
       }
 
+      .offer-text {
+        margin: 0 0 clamp(16px, 3vh, 24px);
+        font-size: clamp(17px, 4.5vw, 20px);
+        font-weight: 700;
+        line-height: 1.35;
+        color: var(--text-1);
+        text-wrap: balance;
+      }
+
       .wa-button {
         width: 100%;
         border: 0;
@@ -249,6 +258,8 @@
         </div>
       </div>
     <% else %>
+      <% page_config = @landing_host.custom_config.is_a?(Hash) ? @landing_host.custom_config : {} %>
+      <% offer_text = page_config['offer_text'].to_s.strip.gsub('R$ ', "R$\u00A0") %>
       <div class="page">
         <div class="card">
           <div class="logo-wrap" title="logo">
@@ -258,10 +269,16 @@
           
           <p class="subtitle"><%= @landing_host.page_subtitle&.gsub("\n", "<br>")&.html_safe %></p>
           
+          <% unless page_config['hide_timer'] == true %>
           <div class="timer-container">
             <span class="timer-label">Oferta expira em</span>
             <span class="timer-value" id="countdownTimer">10:00</span>
           </div>
+          <% end %>
+
+          <% if offer_text.present? %>
+          <p class="offer-text"><%= offer_text %></p>
+          <% end %>
 
           <button id="whatsButton" class="wa-button" type="button"><%= @landing_host.button_text.presence || 'Falar no WhatsApp' %></button>
           
