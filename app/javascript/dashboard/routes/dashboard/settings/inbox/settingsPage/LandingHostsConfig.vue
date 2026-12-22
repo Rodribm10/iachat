@@ -69,6 +69,8 @@ export default {
         cfgMessage: 'Mensagem Inicial',
         cfgSource: 'Origem (UTM Source) Padrão',
         cfgCampaign: 'Campanha (UTM Campaign) Padrão',
+        cfgOfferText: 'Linha acima do botão (ex: preço). Vazio não mostra nada',
+        cfgHideTimer: 'Esconder o cronômetro "Oferta expira em"',
         cfgSave: 'Salvar Alterações',
         cfgCancel: 'Cancelar',
         errUpdate: 'Erro ao salvar configurações.',
@@ -451,6 +453,31 @@ export default {
                       v-model="editingHostData.logo_url"
                       class="[&>input]:!mb-0"
                     />
+                  </div>
+
+                  <div class="sm:col-span-2">
+                    <label
+                      class="block text-xs font-medium text-n-slate-11 mb-1"
+                      >{{ labels.cfgOfferText }}</label
+                    >
+                    <woot-input
+                      v-model="editingHostData.custom_config.offer_text"
+                      class="[&>input]:!mb-0"
+                    />
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <input
+                      :id="'hide-timer-' + editingHostData.id"
+                      v-model="editingHostData.custom_config.hide_timer"
+                      type="checkbox"
+                      class="h-4 w-4 rounded border-gray-300 text-n-brand cursor-pointer"
+                    />
+                    <label
+                      :for="'hide-timer-' + editingHostData.id"
+                      class="text-xs font-medium text-n-slate-11 cursor-pointer"
+                    >
+                      {{ labels.cfgHideTimer }}
+                    </label>
                   </div>
 
                   <!-- WhatsApp e Tracking -->
